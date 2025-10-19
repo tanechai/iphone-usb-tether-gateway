@@ -1,0 +1,15 @@
+[Unit]
+Description=iPhone USB Tether Headless Gateway
+After=network-online.target
+Requires=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/iphone-gateway/gateway.env
+Environment=IPG_CONFIG=/etc/iphone-gateway/gateway.env
+ExecStart=/usr/local/bin/iphone-gateway-setup
+ExecStop=/usr/local/bin/iphone-gateway-stop
+
+[Install]
+WantedBy=multi-user.target

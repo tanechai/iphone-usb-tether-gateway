@@ -1,0 +1,20 @@
+[Unit]
+Description=iPhone USB Gateway GUI (%i)
+After=network-online.target graphical.target
+Requires=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=-/etc/iphone-gateway/gateway.env
+EnvironmentFile=-/etc/iphone-gateway/gui-%i.env
+Environment=IPG_CONFIG=/etc/iphone-gateway/gateway.env
+Environment=IPG_SCRIPT_DIR=/usr/local/lib/iphone-gateway/scripts
+ExecStart=/usr/bin/runuser -l %i -c '/usr/local/bin/iphone-gateway-gui'
+ExecStop=/usr/local/bin/iphone-gateway-stop
+ExecStopPost=-/usr/bin/pkill -u %i -f iphone_gateway_gui.py
+Restart=on-failure
+KillMode=process
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+name: Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tooling
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck python3-tk
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pyflakes
+      - name: Shellcheck scripts
+        run: shellcheck scripts/*.sh install/*.sh
+      - name: Pyflakes
+        run: pyflakes gui/iphone_gateway_gui.py

@@ -1,0 +1,29 @@
+flush ruleset
+
+table inet iphone_gateway {
+    chain input {
+        type filter hook input priority 0;
+        policy accept;
+    }
+
+    chain forward {
+        type filter hook forward priority 0;
+        policy drop;
+
+        iifname "${LAN_IF}" oifname "${WAN_IF}" ct state { established, related } accept
+        iifname "${WAN_IF}" oifname "${LAN_IF}" ct state { established, related } accept
+        iifname "${LAN_IF}" oifname "${WAN_IF}" accept
+    }
+
+    chain output {
+        type filter hook output priority 0;
+        policy accept;
+    }
+
+    chain nat_post {
+        type nat hook postrouting priority srcnat;
+        policy accept;
+
+        oifname "${WAN_IF}" masquerade
+    }
+}

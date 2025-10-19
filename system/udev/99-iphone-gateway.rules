@@ -1,0 +1,2 @@
+ACTION=="add", SUBSYSTEM=="usb", ATTR{idVendor}=="${APPLE_VENDOR_ID}", RUN+="/usr/bin/systemd-run --unit=iphone-gateway-hotplug@%k --collect --setenv=DEVPATH=%E{DEVPATH} /usr/local/lib/iphone-gateway/scripts/hotplug_event.sh add"
+ACTION=="remove", SUBSYSTEM=="usb", ATTR{idVendor}=="${APPLE_VENDOR_ID}", RUN+="/usr/bin/systemd-run --unit=iphone-gateway-hotplug@%k --collect --setenv=DEVPATH=%E{DEVPATH} /usr/local/lib/iphone-gateway/scripts/hotplug_event.sh remove"

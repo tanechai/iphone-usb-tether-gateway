@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=iPhone USB Gateway
+Comment=Manage iPhone USB tethering gateway sharing
+Exec=iphone-gateway-gui
+Icon=network-workgroup
+Terminal=false
+Categories=Network;Utility;

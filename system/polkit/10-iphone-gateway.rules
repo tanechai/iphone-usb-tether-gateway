@@ -1,0 +1,11 @@
+// Grant members of the iphone-gateway group permission to run gateway helpers without prompts.
+polkit.addRule(function(action, subject) {
+    if (action.id === "org.freedesktop.policykit.exec" &&
+        subject.isInGroup("iphone-gateway")) {
+        var program = action.lookup("program");
+        if (program === "/usr/local/lib/iphone-gateway/scripts/setup_gateway.sh" ||
+            program === "/usr/local/lib/iphone-gateway/scripts/stop_gateway.sh") {
+            return polkit.Result.YES;
+        }
+    }
+});
